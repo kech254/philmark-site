@@ -226,3 +226,83 @@ a { color: var(--navy); }
 
   .why-grid > div:hover { transform: translateY(-4px); }
 }
+
+/* Clickable services */
+.services { margin: 0 -16px; column-gap: 16px; }
+.services li { position: relative; padding: 22px 16px; }
+.services .ico { grid-row: span 3; }
+.more {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more::after { content: ""; position: absolute; inset: 0; } /* whole block is clickable */
+.more span { display: inline-block; transition: transform 0.2s; }
+.more:focus-visible { outline: none; }
+.more:focus-visible::after { outline: 3px solid var(--gold); outline-offset: -3px; }
+@media (hover: hover) {
+  .services li:hover { background: #fff; border-top-color: var(--navy); }
+  .services li:hover .more span { transform: translateX(5px); }
+}
+
+/* Popup */
+html:has(.modal[open]) { overflow: hidden; }
+.modal {
+  width: min(520px, 100% - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+.modal::backdrop { background: rgba(10, 26, 58, 0.6); }
+.modal-box { display: flex; flex-direction: column; max-height: 85vh; }
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-head h2 { font-size: 1.5rem; color: var(--navy); }
+.modal-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.modal-close:hover { background: var(--sky); }
+.modal-content { overflow-y: auto; padding: 4px 24px; }
+.modal-content ul { padding-left: 20px; }
+.modal-content li { margin-bottom: 8px; }
+.modal-content li::marker { color: var(--gold); }
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--line);
+}
+.modal-visit { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .modal { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] { animation: rise 0.2s ease-out; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }

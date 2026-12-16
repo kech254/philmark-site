@@ -53,12 +53,78 @@
     <div class="wrap">
       <h2>What we do</h2>
       <ul class="services">
-        <li><span class="ico">💻</span><h3>Computer services</h3><p>Help for everyday work, from typing and document preparation to setup and basic fixes.</p></li>
-        <li><span class="ico">🖨️</span><h3>Printing and scanning</h3><p>Fast, clear printing and scanning for documents, forms and certificates.</p></li>
-        <li><span class="ico">🌐</span><h3>Internet access</h3><p>Fast, reliable internet for browsing, online applications, research and communication.</p></li>
-        <li><span class="ico">🧩</span><h3>Software solutions</h3><p>Help choosing, installing and using the software you need for work or study.</p></li>
-        <li><span class="ico">🎧</span><h3>Tech support and training</h3><p>Practical support and training to help you use computers and digital tools with confidence.</p></li>
-        <li><span class="ico">📹</span><h3>CCTV solutions</h3><p>Security camera solutions for homes and businesses.</p></li>
+        <li><span class="ico">💻</span><h3>Computer services</h3><p>Help for everyday work, from typing and document preparation to setup and basic fixes.</p>
+          <button type="button" class="more" aria-haspopup="dialog" aria-label="Learn more about Computer services">Learn more <span aria-hidden="true">›</span></button>
+          <template>
+            <p>Bring us the job, big or small. We can do it for you or help you do it yourself.</p>
+            <ul>
+              <li>Typing and typesetting letters, reports and projects</li>
+              <li>Formatting CVs and other documents</li>
+              <li>Operating system installation and setup</li>
+              <li>Troubleshooting slow or faulty computers</li>
+            </ul>
+          </template>
+        </li>
+        <li><span class="ico">🖨️</span><h3>Printing and scanning</h3><p>Fast, clear printing and scanning for documents, forms and certificates.</p>
+          <button type="button" class="more" aria-haspopup="dialog" aria-label="Learn more about Printing and scanning">Learn more <span aria-hidden="true">›</span></button>
+          <template>
+            <p>Bring your file on a phone or flash disk, or send it to us, and collect a clean copy.</p>
+            <ul>
+              <li>Black-and-white and colour printing</li>
+              <li>Photocopying</li>
+              <li>Scanning documents and certificates to PDF</li>
+              <li>Sending your scans to email or WhatsApp</li>
+            </ul>
+          </template>
+        </li>
+        <li><span class="ico">🌐</span><h3>Internet access</h3><p>Fast, reliable internet for browsing, online applications, research and communication.</p>
+          <button type="button" class="more" aria-haspopup="dialog" aria-label="Learn more about Internet access">Learn more <span aria-hidden="true">›</span></button>
+          <template>
+            <p>Get online at our café, with a hand nearby if a form or portal gives you trouble.</p>
+            <ul>
+              <li>High-speed browsing and research</li>
+              <li>eCitizen and KRA portal applications</li>
+              <li>Online job, school and other applications</li>
+              <li>Emailing CVs and documents</li>
+            </ul>
+          </template>
+        </li>
+        <li><span class="ico">🧩</span><h3>Software solutions</h3><p>Help choosing, installing and using the software you need for work or study.</p>
+          <button type="button" class="more" aria-haspopup="dialog" aria-label="Learn more about Software solutions">Learn more <span aria-hidden="true">›</span></button>
+          <template>
+            <p>Not sure which program you need? We help you choose it, set it up and use it.</p>
+            <ul>
+              <li>Advice on the right software for work or study</li>
+              <li>Installing office, antivirus and everyday programs</li>
+              <li>Updates and fixing software errors</li>
+              <li>A quick walkthrough so you can use it</li>
+            </ul>
+          </template>
+        </li>
+        <li><span class="ico">🎧</span><h3>Tech support and training</h3><p>Practical support and training to help you use computers and digital tools with confidence.</p>
+          <button type="button" class="more" aria-haspopup="dialog" aria-label="Learn more about Tech support and training">Learn more <span aria-hidden="true">›</span></button>
+          <template>
+            <p>Patient, practical help for beginners and for anyone stuck on a particular task.</p>
+            <ul>
+              <li>Basic computer lessons</li>
+              <li>Word, Excel and PowerPoint skills</li>
+              <li>Email and online safety basics</li>
+              <li>Help with phone and computer settings</li>
+            </ul>
+          </template>
+        </li>
+        <li><span class="ico">📹</span><h3>CCTV solutions</h3><p>Security camera solutions for homes and businesses.</p>
+          <button type="button" class="more" aria-haspopup="dialog" aria-label="Learn more about CCTV solutions">Learn more <span aria-hidden="true">›</span></button>
+          <template>
+            <p>Cameras for your home or business, planned around what you need to watch.</p>
+            <ul>
+              <li>Site visit and advice on camera placement</li>
+              <li>Camera installation and cabling</li>
+              <li>Recorder setup and viewing on your phone</li>
+              <li>Maintenance and fault finding</li>
+            </ul>
+          </template>
+        </li>
       </ul>
     </div>
   </section>
@@ -138,6 +204,56 @@
   document.getElementById('status').classList.add(open ? 'open' : 'closed');
   document.querySelectorAll('[data-days]').forEach(function (row) {
     if (row.dataset.days.split(',').indexOf(String(day)) > -1) row.classList.add('today');
+  });
+})();
+</script>
+<dialog class="modal" id="service-modal" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button type="button" class="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-content" id="modal-content"></div>
+    <div class="modal-actions">
+      <a class="btn btn-call" href="#contact">Inquire now</a>
+      <a class="modal-visit" href="#visit">Visit us</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* Service details popup. Esc to close is built into <dialog>. */
+(function () {
+  var modal = document.getElementById('service-modal');
+  var title = document.getElementById('modal-title');
+  var content = document.getElementById('modal-content');
+  var pressedOutside = false;
+
+  document.querySelectorAll('.services .more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('li');
+      title.textContent = item.querySelector('h3').textContent;
+      content.replaceChildren(item.querySelector('template').content.cloneNode(true));
+      modal.showModal();
+      content.scrollTop = 0;
+    });
+  });
+
+  modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
+
+  /* Close on a click outside the box */
+  modal.addEventListener('pointerdown', function (e) { pressedOutside = e.target === modal; });
+  modal.addEventListener('click', function (e) {
+    if (pressedOutside && e.target === modal) modal.close();
+  });
+
+  /* Close first, then scroll to the section */
+  modal.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      modal.close();
+      document.querySelector(link.getAttribute('href')).scrollIntoView();
+    });
   });
 })();
 </script>
